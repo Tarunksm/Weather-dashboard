@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>weather-dashboard</title>
+  </head>
+  <body class="bg-linear-to-br from-slate-500 to-slate-200 h-screen">
+    <div id="app">
+      <section class="grid grid-cols-4 gap-6 p-6 h-full">
+        <div
+          class="bg-slate-700/80 backdrop-blur-lg border border-white/10 shadow-2xl rounded-2xl p-6 text-white flex flex-col gap-7 h-full col-span-1"
+        >
+          <div class="flex flex-col gap-2">
+            <h1 id="main-city" class="text-3xl font-bold"></h1>
+            <p id="total-time" class="font-light">
+              
+            </p>
+          </div>
+          <section class="flex justify-between">
+            <div class="flex flex-col gap-1">
+              <h1 id="temperature" class="text-4xl font-extrabold"></h1>
+              <p id="feels-like" class="font-light"></p>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-semibold text-2xl">Description</h2>
+              <p id="desc1" class="font-light"></p>
+              <p id="desc2" class="font-light"></p>
+            </div>
+          </section>
+          <img id="main-logo" class="flex justify-center items-center h-48"
+          src="" alt="Weather-logo">
+            
+        </img>
+          <section class="flex flex-col gap-4">
+            <div class="flex justify-between">
+              <div class="flex items-center justify-center gap-3">
+                <img class="w-6" src="src/assets/wind-svgrepo-com.svg" alt="wind-logo" />
+                <div class="font-semibold text-2xl">Wind</div>
+              </div>
+
+              <div id="l-wind" class="font-normal text-xl"></div>
+            </div>
+            <div class="flex justify-between">
+              <div class="flex items-center justify-center gap-3">
+                <img class="w-6" src="src/assets/humidity-svgrepo-com.svg" alt="humidity-logo" />
+                <div class="font-semibold text-2xl">Humidity</div>
+              </div>
+
+              <div id="l-humidity" class="font-normal text-xl"></div>
+            </div>
+            <div class="flex justify-between">
+              <div class="flex items-center justify-center gap-3">
+                <img class="w-6" src="src/assets/pressure-svgrepo-com.svg" alt="pressure-logo" />
+                <div class="font-semibold text-2xl">Pressure</div>
+              </div>
+
+              <div id="l-pressure" class="font-normal text-xl"></div>
+            </div>
+          
+          </section>
+        </div>
+        <div class="col-span-2 flex flex-col gap-6 text-white">
+          <div
+            class="bg-slate-700/80 backdrop-blur-lg border border-white/10 shadow-2xl rounded-2xl p-6 flex flex-col flex-1 gap-4"
+          >
+            <h1 class="text-3xl font-bold">Hourly Forecast</h1>
+            <div
+              
+              class="bg-slate-400/60 backdrop-blur-lg border border-white/10 shadow-xl rounded-2xl flex-1 flex flex-row p-6 overflow-x-auto"
+            >
+            
+              <div id="hour-cast"
+                class="flex flex-row gap-4 items-center border-white/35 shrink-0"
+              >
+                
+              </div>
+              
+            </div>
+          </div>
+          <div
+            class="bg-slate-700/80 backdrop-blur-lg border border-white/10 shadow-2xl rounded-2xl p-6 flex flex-col flex-1 gap-4"
+          >
+            <h1 class="text-3xl font-bold">5-Day Forecast</h1>
+            <div
+              
+              class="bg-slate-400/60 backdrop-blur-lg border border-white/10 shadow-xl rounded-2xl flex-1 flex flex-row justify-between p-6"
+            >
+              <div id="day-cast"
+                class="flex gap-1 items-center border-white/35  w-full"
+              >
+              
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="col-span-1 bg-slate-700/80 backdrop-blur-lg border border-white/10 shadow-2xl rounded-2xl text-white p-6 flex flex-col gap-7"
+        >
+          <h1 class="text-3xl font-bold">Locations</h1>
+          <div class="flex flex-col gap-1.5">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search for a location..."
+              class="bg-slate-400/60 backdrop-blur-lg border border-white/10 shadow-xl rounded-2xl p-3"
+            />
+            <button
+              id="search-button"
+              class="bg-sky-700 backdrop-blur-lg border border-white/10 shadow-xl rounded-2xl p-3 cursor-pointer hover:opacity-80 active:scale-90"
+            >
+              Search
+            </button>
+          </div>
+          <div 
+          id="recent-search"
+          class="flex flex-col gap-3">
+            
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
