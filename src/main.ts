@@ -144,7 +144,7 @@ async function getWeather(city: string) {
     });
 
     hourCast.innerHTML = "";
-    data2.list.slice(0, 8).forEach((element, index) => {
+    data2.list.slice(0, 8).forEach((element: any, index: number) => {
       console.log(element.main.temp);
       const date = new Date(element.dt_txt);
       const time = date.toLocaleTimeString("en-IN", {
@@ -170,10 +170,10 @@ async function getWeather(city: string) {
     });
     const dayCast = document.querySelector("#day-cast") as HTMLElement;
     dayCast.innerHTML = "";
-    const dailyForecast = data2.list.filter((item) => {
+    const dailyForecast = data2.list.filter((item: any) => {
       return item.dt_txt.includes("12:00:00");
     });
-    dailyForecast.forEach((element, index) => {
+    dailyForecast.forEach((element: any, index: number) => {
       const date = new Date(element.dt_txt);
       const day = date.toLocaleDateString("en-IN", {
         weekday: "short",
